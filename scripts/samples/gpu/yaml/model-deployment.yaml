@@ -1,0 +1,25 @@
+apiVersion: foundrylocal.azure.com/v1
+kind: ModelDeployment
+metadata:
+  name: model-deploy
+  namespace: foundry-local-operator
+spec:
+  model:
+    assetId: "azureml://registries/azure-foundrylocalonazurelocal/models/nvidia-NVIDIA-Nemotron-Nano-12B-v2-VL-NVFP4-QAD/versions/1"
+  platform: jetson
+  compute: gpu
+  runtime: vllm
+  workloadType: generative
+  port: 5000
+  replicas: 1
+  resources:
+    requests:
+      cpu: "2"
+      memory: "16Gi"
+    limits:
+      cpu: "4"
+      memory: "32Gi"
+      gpu: 1
+  vllm:
+    preferences:
+      language_model_only: false
